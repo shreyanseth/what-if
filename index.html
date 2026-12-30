@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if? A physics sandbox</title>
+<meta name="description" content="Change gravity, move the Moon and speed up Earth's spin, then watch what happens. Made by Shreyan.">
+<meta name="author" content="Shreyan">
+<meta property="og:title" content="What if? A physics sandbox">
+<meta property="og:description" content="Change gravity, move the Moon and speed up Earth's spin, then watch what happens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f0503c'/%3E%3Ccircle cx='21' cy='11' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="./">What if? <small>by Shreyan</small></a>
+    <nav aria-label="Choose an experiment">
+      <button id="tab-gravity" data-scene="gravity">Gravity</button>
+      <button id="tab-moon" data-scene="moon">Moon</button>
+      <button id="tab-spin" data-scene="spin">Spin</button>
+    </nav>
+  </header>
+  <div id="ask">
+    <h1 id="title">What if gravity changed?</h1>
+    <p id="story"></p>
+  </div>
+  <section id="dock" aria-label="Controls">
+    <div class="control">
+      <div class="row"><label for="dial" id="dial-label">Gravity</label><output id="dial-value" for="dial"></output></div>
+      <input id="dial" type="range" min="0" max="1000" step="1">
+      <div id="presets"></div>
+    </div>
+    <dl id="facts"></dl>
+    <div class="actions">
+      <button id="throw">Throw a ball</button>
+      <button id="pause">Pause</button>
+      <button id="share">Copy link</button>
+    </div>
+  </section>
+</main>
+<section id="maths">
+  <h2>The physics is real. The scenery is for fun.</h2>
+  <div class="cols">
+    <article><h3>Gravity</h3><p class="eq">height = v² ÷ 2g</p><p>The jumper always leaves the ground at the same speed, enough for a 45 cm jump on Earth. Only gravity changes, so height and air time follow. Air resistance is ignored.</p></article>
+    <article><h3>Moon</h3><p class="eq">tidal pull ∝ 1 ÷ distance³</p><p>Halve the distance and the pull that raises tides grows eight times. The Moon's size in the sky scales correctly, but the water is only illustrative. Real tides depend on coastlines too.</p></article>
+    <article><h3>Spin</h3><p class="eq">lift = ω²R</p><p>At the equator, spin cancels a little of gravity. With a day of about 1.4 hours it would cancel all of it. The sky here is sped up, and Earth is assumed to keep its shape.</p></article>
+  </div>
+</section>
+<footer><p>Made by <strong>Shreyan</strong></p><p>Runs in your browser. No sign-up needed.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
